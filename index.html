@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GOAL SPACE - AI Twin | MCA MSCB University</title>
+<style>
+*{box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
+body{margin:0;background:#FFF7ED;color:#1F2937}
+nav{background:#FF6B35;color:white;padding:0 28px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
+nav h1{font-size:24px;margin:14px 0}
+.nav-links{display:flex;gap:6px;flex-wrap:wrap}
+.nav-links button{background:transparent;color:white;border:none;padding:10px 14px;border-radius:20px;font-size:15px;font-weight:700;cursor:pointer}
+.nav-links button.active{background:white;color:#FF6B35}
+.main{max-width:1280px;margin:0 auto;padding:20px;display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+.card{background:white;border-radius:18px;padding:20px;margin-bottom:16px;box-shadow:0 6px 20px rgba(0,0,0,.07);border:1px solid #FFE8D6}
+h2{margin:0 0 10px;font-size:20px;color:#EA580C}h3{color:#C2410C}
+label{font-weight:700;font-size:14px;display:block;margin:12px 0 6px}
+input,select,textarea{width:100%;padding:12px;border:2px solid #FDBA74;border-radius:12px;font-size:15px;outline:none;background:#FFFBEB}
+.btn{background:#FF6B35;color:white;border:none;padding:13px;width:100%;border-radius:12px;font-size:15px;font-weight:800;cursor:pointer;margin-top:12px}
+.btn2{background:#1F2937}.btn3{background:#059669}.btn4{background:#DC2626}.btnVideo{background:#DC2626}
+.btnSmall{background:#059669;color:white;border:none;padding:9px 14px;border-radius:10px;font-weight:700;cursor:pointer;margin-top:8px}
+.badge{display:inline-block;background:#FEF3C7;color:#92400E;padding:6px 10px;border-radius:20px;font-size:13px;font-weight:700;margin:3px}
+.topic-chip{background:#FFF1E6;border:1px solid #FFD6B3;padding:8px 10px;border-radius:20px;font-size:13px;cursor:pointer;display:inline-block;margin:4px}.topic-chip:hover{background:#FF6B35;color:white}
+.q{border:1px solid #FFE4CC;padding:14px;border-radius:14px;margin:10px 0;background:#FFFBEB}
+.mcq label{font-weight:400;display:block;margin:6px 0;background:white;padding:9px;border-radius:10px;border:1px solid #E5E7EB;cursor:pointer}
+.reminder{background:#FEF3C7;border:2px solid #F59E0B;padding:16px;border-radius:14px}
+.page{display:none}.page.active{display:block}
+.history-item{background:#FFFBEB;border:1px solid #FDE68A;padding:12px;border-radius:10px;margin:8px 0;display:flex;justify-content:space-between;align-items:center}
+.big{font-size:42px;text-align:center;font-weight:900}.correct{background:#DCFCE7!important;border-color:#22C55E!important}.wrong{background:#FEE2E2!important;border-color:#EF4444!important}
+.def-box{background:#FFF7E6;border-left:5px solid #F59E0B;padding:12px;border-radius:10px;margin:12px 0;font-size:14px;line-height:1.6}
+.result-box{background:linear-gradient(135deg,#DCFCE7,#FEF3C7);border:2px solid #22C55E;padding:20px;border-radius:16px;text-align:center;margin:15px 0}
+.score-big{font-size:48px;font-weight:900;color:#16A34A}
+.exam-header{background:#1F2937;color:white;padding:12px;border-radius:12px;display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.video-box{background:#FEE2E2;border:1px solid #FCA5A5;padding:14px;border-radius:12px;margin:12px 0;text-align:center}
+.mark-tag{display:inline-block;background:#DCFCE7;color:#166534;padding:6px 10px;border-radius:20px;font-size:12px;font-weight:800;margin-top:6px}
+#loginScreen{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:linear-gradient(135deg,#FFF7ED,#FFE4CC,#FFEDD5,#FFD6B3)}
+#mainApp{display:none}
+.login-box{background:white;width:100%;max-width:480px;border-radius:26px;padding:32px 28px;box-shadow:0 20px 50px rgba(234,88,12,.25);border:2px solid #FFD6B3;text-align:center}
+.logo-3d{font-size:58px;font-weight:900;letter-spacing:2px;line-height:1;margin:6px 0 4px;background:linear-gradient(180deg,#FFD166 0%,#FF6B35 45%,#C2410C 100%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 1px 0 #FFE8D6,0 2px 0 #FFC89A,0 3px 0 #FFA76E,0 4px 0 #FF8A4A,0 5px 0 #E85D1F,0 6px 0 #C2410C,0 8px 0 rgba(0,0,0,.12),0 12px 22px rgba(234,88,12,.35);transform:perspective(600px) rotateX(6deg)}
+.logo-sub{font-size:20px;font-weight:900;letter-spacing:10px;color:#1F2937;margin:0}.logo-sub span{color:#FF6B35}
+.login-tag{color:#666;font-size:14px;margin:8px 0 18px}
+.login-tabs{display:flex;background:#FFF7ED;border-radius:12px;padding:5px;margin-bottom:8px}.login-tabs button{flex:1;border:none;padding:11px;border-radius:10px;font-weight:800;cursor:pointer;background:transparent;color:#666}.login-tabs button.active{background:#FF6B35;color:white}
+.login-box label{text-align:left}.login-msg{margin-top:10px;font-weight:700;font-size:14px;min-height:20px}.login-msg.error{color:#DC2626}.login-msg.success{color:#059669}
+.demo-box{background:#FFFBEB;border:1px dashed #F59E0B;padding:10px;border-radius:12px;font-size:13px;margin-top:14px}.welcome-user{font-weight:800;color:#FF6B35}
+@media(max-width:900px){.main{grid-template-columns:1fr;padding:12px;gap:12px}nav{flex-direction:column;padding:10px 12px;gap:6px}nav h1{font-size:20px;margin:6px 0;text-align:center}.nav-links{width:100%;justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap;padding-bottom:6px}.nav-links button{flex:0 0 auto;white-space:nowrap;padding:9px 13px;font-size:14px}.card{padding:16px}.big{font-size:36px}.score-big{font-size:38px}}
+@media(max-width:640px){#loginScreen{padding:12px;align-items:flex-start;padding-top:22px;min-height:100svh}.login-box{padding:22px 16px;max-width:100%}.logo-3d{font-size:40px}.logo-sub{font-size:16px;letter-spacing:6px}.main{padding:10px}.card{padding:14px}.btn{padding:14px;font-size:16px}input,select,textarea{padding:13px;font-size:16px}.exam-header{flex-direction:column;gap:6px;text-align:center}.mcq label{padding:12px}.history-item{flex-direction:column;align-items:flex-start;gap:8px}.history-item button{width:100%}#mainApp{padding-bottom:28px}}
+</style>
+</head>
+<body>
+<div id="loginScreen"><div class="login-box"><div style="font-size:32px">✨</div><h1 class="logo-3d">GOAL SPACE</h1><p class="logo-sub">AI <span>TWIN</span></p><p class="login-tag">MCA • MSCB University • Learn in 10 Minutes Daily</p><div class="login-tabs"><button id="tabLogin" class="active" onclick="switchLoginTab('login')">Login</button><button id="tabRegister" onclick="switchLoginTab('register')">Register</button></div><div id="regNameBox" style="display:none"><label>Full Name *</label><input id="regName" placeholder="Ex: Aro Behera"></div><label>Email *</label><input type="email" id="loginEmail" placeholder="Ex: aro@gmail.com"><label>Password * (Min 6 chars)</label><input type="password" id="loginPass" placeholder="******"><button class="btn" id="loginMainBtn" onclick="handleLogin()">Login to GOAL SPACE →</button><div id="loginMsg" class="login-msg"></div><div class="demo-box">🎓 <b>Demo Account:</b><br>Email: <b>student@test.com</b> | Password: <b>123456</b><br><button class="btnSmall" onclick="fillDemo()">Fill Demo Account</button></div></div></div>
+<div id="mainApp">
+<nav><h1>✨ GOAL SPACE - AI Twin</h1><div class="nav-links"><button id="btn-home" class="active" onclick="showPage('home')">🏠 Home</button><button id="btn-learn" onclick="showPage('learn')">📚 Learn + Exam</button><button id="btn-pdfbank" onclick="showPage('pdfbank')">📕 CA-101 PDF Bank (1000)</button><button id="btn-revise" onclick="showPage('revise')">🎮 Revise Game</button><button id="btn-progress" onclick="showPage('progress')">📊 Progress</button></div><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center"><div id="streakTop" style="font-weight:800">🔥 0 | ⭐ 0</div><span id="userNameTop" class="welcome-user"></span><button id="logoutBtn" onclick="doLogout()" style="background:white;color:#FF6B35;border:none;padding:8px 14px;border-radius:20px;font-weight:800;cursor:pointer">Logout 🚪</button></div></nav>
+
+<div id="page-home" class="page active"><div class="main"><div><div class="card"><h2>Welcome to GOAL SPACE</h2><p>Hi <b id="welcomeName">Student</b> 👋 Your AI Twin will help you learn daily in <b>10 Minutes</b>. Select topic, Watch Video, take <b>10 MCQ Exam - 10 Marks in 10 Minutes</b>, then write <b>Example + Theory - No Timer</b>, get instant result + AI feedback, revise next day with Game.</p><p style="background:#FEF3C7;padding:10px;border-radius:10px;font-size:13px">📕 <b>NEW:</b> CA-101 PDF Bank - 1000 MCQs Topic-wise added. Go to <b>CA-101 PDF Bank</b> page.</p></div><div id="yesterdayBox"></div><div class="card"><h2>🎯 My Goal</h2><input id="goalInput" placeholder="Ex: Get A+ in Sem 1"><button class="btn" onclick="saveGoal()">Save Goal</button><div id="goalShow"></div></div></div><div><div class="card"><h2>⏱️ 10 Minute MCQ Timer</h2><div class="big" id="timer">10:00</div><button class="btn btn2" onclick="startTimer()">Start Timer</button><p style="text-align:center;font-size:13px;color:#666">Timer is ONLY for 10 MCQ. Example + Theory has NO TIMER.</p></div><div class="card"><h2>🚀 Quick Start</h2><button class="btn" onclick="showPage('learn')">Go to Learn + Exam →</button><button class="btn btn3" onclick="showPage('pdfbank')">Go to CA-101 PDF Bank (1000) →</button><button class="btn btn3" onclick="showPage('revise')">Go to Revise Game →</button></div><div class="card"><button class="btn btn4" onclick="startFresh()">Start Fresh</button></div></div></div></div>
+
+<div id="page-learn" class="page"><div class="main"><div><div class="card"><h2>📚 What Did You Learn Today?</h2><label>Subject - MCA Only</label><select id="subject" onchange="loadUnits()"><option value="">-- Select Subject --</option><option value="CA-101">CA-101 - Discrete Mathematics</option><option value="CA-102">CA-102 - Data Structures using C</option><option value="CA-103">CA-103 - Computer System Architecture</option><option value="CA-104">CA-104 - Python Programming</option><option value="CA-105">CA-105 - Computer Network</option><option value="CA-106">CA-106 - Indian Knowledge System</option></select><label>Unit (1,2,3,4)</label><select id="unit" onchange="loadTopics()"><option value="">Select Subject First</option></select><label>Topics - Click any:</label><div id="topics"></div><label>Or Type Your Topic:</label><input id="topicInput" placeholder="Ex: Stack, Cache Memory, List, OSI Model"><button class="btn" onclick="generate()">Generate Exam from Twin 🤖</button></div></div><div><div id="output"><div class="card"><h2>🤖 Twin is Here</h2><p>Select Subject + Unit + Topic. Twin will give <b>Definition + Video + 10 MCQ (10 Marks, 10 Min) + 3 Example (No Timer) + 2 Theory (No Timer)</b></p><p><b>Marking:</b> Each MCQ = 1 Mark | Total MCQ = 10 Marks | Pass = 4 Marks | Example = 2 Marks each = 6 | Theory = 3 Marks each = 6 | Grand Total = 22</p><p><b>Random Questions:</b> Same topic again = New Questions every time.</p></div></div></div></div></div>
+
+<!-- NEW PAGE: CA-101 PDF BANK -->
+<div id="page-pdfbank" class="page"><div class="main" style="grid-template-columns:1fr"><div class="card"><h2>📕 CA-101 PDF Bank - 1000 MCQs Topic-wise</h2><p>From your PDF: <b>DOC-20261204-WA0000.pdf</b> - Discrete Mathematics - 1000 MCQs. Select topic, see all questions of that topic.</p><label>Select PDF Topic (17 Topics)</label><select id="pdfTopic" onchange="showPdfTopic()"></select><p style="font-size:13px;color:#666">Tip: To load FULL 1000, keep <b>DOC-20261204-WA0000.pdf.txt</b> in same folder as index.html and click Load, OR select your PDF .txt file below.</p><button class="btn btn3" onclick="loadPdfFile()">📂 Load Full 1000 from PDF .txt File</button><input type="file" id="pdfFileInput" accept=".txt,.pdf" style="display:none" onchange="handlePdfFile(event)"><button class="btn btn2" onclick="document.getElementById('pdfFileInput').click()">Choose PDF .txt File From Phone / PC</button><div id="pdfCount" style="background:#FEF3C7;padding:10px;border-radius:10px;margin-top:10px;font-weight:700"></div><div id="pdfArea"></div></div></div></div>
+
+<div id="page-revise" class="page"><div class="main"><div><div class="card"><h2>🎮 Revision Game</h2><p>No Flashcard. Play game, revision will be done automatically.</p><input id="reviseInput" placeholder="Ex: Stack"><button class="btn btn3" onclick="doRevise()">Start Revision Game</button></div><div class="card"><h2>📅 History - What You Studied</h2><div id="history"></div></div></div><div><div id="revisionArea"><div class="card"><h2>How Revision Game Works</h2><p>1. Fill in the Blank - 2 Marks<br>2. True / False Game - 2 Marks<br>3. One Line Challenge - 2 Marks<br>Total Revision = 6 Marks</p></div></div></div></div></div>
+
+<div id="page-progress" class="page"><div class="main"><div><div class="card"><h2>🔥 Your Streak</h2><div class="big" id="streakBig">🔥 0</div><p style="text-align:center">Complete today's task to increase streak. <b>Only 1 time per day.</b></p><button class="btn" id="completeBtn" onclick="completeDay()">✅ Mark Today as Complete</button><div id="completeMsg"></div></div></div><div><div class="card"><h2>📊 Your Progress + Marks</h2><div id="progressBox"></div><div id="leaderboard"></div></div><div class="card"><h2>🏆 How It Works</h2><p>1. Learn 1 Topic Daily<br>2. Watch Video (2 Min)<br>3. Give 10 MCQ in 10 Minutes - 10 Marks<br>4. Write Example + Theory - No Timer<br>5. Revise Next Day with Game</p></div></div></div></div>
+</div>
+
+<script>
+const SYLLABUS={
+"CA-101":{"Unit 1":["Logic","Propositions","Predicate Calculus","Proof Techniques","Mathematical Induction","Matrices","Eigen Values"],"Unit 2":["Graph Theory","Directed Graphs","Eulerian Graph","Trees","Binary Trees","Spanning Trees"],"Unit 3":["Algebraic Structures","Groups","Subgroups","Lagrange's Theorem","Normal Subgroup"],"Unit 4":["Lattices","Boolean Algebra","Normal Forms"]},
+"CA-102":{"Unit 1":["C Language","Data Types","Operators","Loop Control","Arrays","Functions","Recursion","Structures","Pointers","Dynamic Memory"],"Unit 2":["Stacks","Queue","Circular Queue","Linked List","Doubly Linked List","Circular Linked List"],"Unit 3":["Trees","Binary Search Trees","AVL Trees","Graph","DFS","BFS"],"Unit 4":["Binary Search","Sorting - Bubble Sort","Merge Sort","Quick Sort","Heap Sort","Hashing","Hash Functions"]},
+"CA-103":{"Unit 1":["Basic Function Units","Single Bus Structure","Logic Circuits","AND OR NOT Gates","K-Map","Binary Arithmetic","Floating Point"],"Unit 2":["Instruction Code","Instruction Set","Instruction Cycle","Addressing Modes","Data Path","ALU Design"],"Unit 3":["Memory Hierarchy","RAM","ROM","Cache Memory","Mapping Techniques","Virtual Memory","Associative Memory","Secondary Storage"],"Unit 4":["Programmed I/O","Memory Mapped I/O","Interrupt Driven I/O","DMA Data Transfer","Synchronous Transfer"]},
+"CA-104":{"Unit 1":["Python Basics","Strings","Control Flow","Loop - break continue pass","Console Input/Output"],"Unit 2":["Lists","Tuples","Sets","Dictionaries","Dictionary Comprehension"],"Unit 3":["Functions","Lambda Functions","Recursive Functions","Modules","Classes and Objects","Iterators","Generators"],"Unit 4":["Inheritance","Exception Handling","File Input/Output","File Opening Modes"]},
+"CA-105":{"Unit 1":["Networks","Topologies - Mesh Star Bus Ring","OSI Model","Transmission Media","Digital-to-Digital Conversion"],"Unit 2":["Multiplexing","Error Detection - CRC","Data Link Control","Ethernet","Switching"],"Unit 3":["ISDN","Frame Relay","Congestion Control","Leaky Bucket Algorithm"],"Unit 4":["Repeaters","Bridges","Routers","Gateways","FTP","HTTP","World Wide Web"]},
+"CA-106":{"Unit 1":["Indian Knowledge Systems","Vedic Texts","Dharma Karma Moksha"],"Unit 2":["Number Systems in India","Katapayadi System","Pingala and Binary System"],"Unit 3":["Linguistics","Ashtadhyayi","Phonetics","Sanskrit in NLP"],"Unit 4":["Knowledge Framework","Pramana","Samsaya","Siddhanta"]}
+};
+// FIXED: missing comma after Stack is fixed below
+const DETAILS={
+"Logic":"Logic studies True / False. Proposition is a statement which is either True or False, not both.",
+"Propositions":"Proposition is a statement which is either True or False. Example: 2+2=4 is True, 2+2=5 is False.",
+"Predicate Calculus":"Predicate Calculus uses predicates like P(x) and quantifiers For All, There Exists to make logic for variables.",
+"Proof Techniques":"Proof Techniques are methods to prove a statement is true - Direct Proof, Contradiction, Contrapositive.",
+"Mathematical Induction":"Mathematical Induction proves for all n: 1. Prove for n=1, 2. Assume true for n=k, 3. Prove for n=k+1.",
+"Matrices":"Matrix is rectangular array of numbers in rows and columns. Used to solve equations.",
+"Eigen Values":"Eigen Value is a special number lambda such that A x = lambda x, where x is Eigen Vector.",
+"Graph Theory":"Graph Theory studies Graphs = Vertices + Edges. Used for networks, maps, social networks.",
+"Directed Graphs":"Directed Graph has edges with direction - arrow from one vertex to another.",
+"Eulerian Graph":"Eulerian Graph is a graph where we can travel all edges exactly once and come back to start.",
+"Trees":"Tree is hierarchical. Top = Root, bottom = Leaf. Each node has parent and children.",
+"Binary Trees":"Binary Tree is a tree where each node has maximum 2 children - Left and Right.",
+"Spanning Trees":"Spanning Tree is a tree that connects all vertices of a graph with minimum edges, no cycle.",
+"Algebraic Structures":"Algebraic Structure is a Set + Operations like + , * with rules.",
+"Groups":"Group = Set + One operation satisfying Closure, Associative, Identity, Inverse.",
+"Subgroups":"Subgroup is a subset of a Group which itself is also a Group.",
+"Lagrange's Theorem":"Lagrange's Theorem says Order of Subgroup divides Order of Group.",
+"Normal Subgroup":"Normal Subgroup is a subgroup where gHg^-1 = H for all g in Group.",
+"Lattices":"Lattice is a partially ordered set where every two elements have a join and meet.",
+"Boolean Algebra":"Boolean Algebra uses 0/1, AND OR NOT. Used in digital circuits. Laws: De Morgan, Distributive.",
+"Normal Forms":"Normal Forms are standard forms of Boolean expression - DNF, CNF, Principal DNF, Principal CNF.",
+"C Language":"C is a high-level, structured programming language. It is fast and used for system programming.",
+"Data Types":"Data Types tell what type of data - int, float, char, double.",
+"Operators":"Operators do operations - Arithmetic (+ - * /), Relational, Logical, Assignment.",
+"Loop Control":"Loop repeats work. for loop when count known, while loop when condition known.",
+"Arrays":"Array stores same type items in continuous memory. Index starts from 0. Access is O(1).",
+"Functions":"Function is a block of code that does one work. We define once, call many times. In Python: def add(a,b): return a+b",
+"Recursion":"Recursion = Function calls itself. Must have base case otherwise infinite loop. Example: factorial(n) = n * factorial(n-1)",
+"Structures":"Structure groups different types under one name. Example: struct Student { int roll; char name[20]; };",
+"Pointers":"Pointer stores address of another variable. In C: int *p = &a;",
+"Dynamic Memory":"Dynamic Memory is allocated at run time using malloc(), calloc(), free() in C.",
+"Stacks":"Stack is LIFO - Last In First Out. Push = Add on top, Pop = Remove from top. Example: Stack of Plates.",
+"Stack":"Stack is LIFO - Last In First Out. Push = Add on top, Pop = Remove from top.",
+"Queue":"Queue is FIFO - First In First Out. Enqueue = Add at rear, Dequeue = Remove from front. Example: Ticket line.",
+"Circular Queue":"Circular Queue is a Queue where last position connects to first, so space is not wasted.",
+"Linked List":"Linked List = Nodes connected by address. Each Node = Data + Next. Size not fixed, insertion easy.",
+"Doubly Linked List":"Doubly Linked List has 2 pointers - Next and Previous. Can move both directions.",
+"Circular Linked List":"Circular Linked List is a Linked List where last node points to first node.",
+"Binary Search Trees":"BST: Left < Root < Right. Searching, Insertion, Deletion fast - O(log n) average.",
+"AVL Trees":"AVL Tree is a balanced BST. Balance Factor is -1, 0 or 1. Rotations keep it balanced.",
+"Graph":"Graph = Vertices + Edges. Can be directed / undirected, weighted / unweighted.",
+"DFS":"DFS = Depth First Search. Goes deep using Stack / Recursion. Visits one path fully first.",
+"BFS":"BFS = Breadth First Search. Goes level by level using Queue.",
+"Binary Search":"Binary Search works only on sorted array. Divide array in half again and again. Time: O(log n).",
+"Sorting - Bubble Sort":"Bubble Sort compares neighbours and swaps. Largest bubbles to end. Time: O(n^2).",
+"Merge Sort":"Merge Sort = Divide and Conquer. Divide array, sort, merge. Time: O(n log n). Stable.",
+"Quick Sort":"Quick Sort picks pivot, smaller left, larger right. Average O(n log n), Worst O(n^2).",
+"Heap Sort":"Heap Sort uses Heap data structure. Build Max Heap, then extract max one by one. Time: O(n log n).",
+"Hashing":"Hashing converts key to index by hash function. Collision handled by chaining / open addressing.",
+"Hash Functions":"Hash Function converts key to index. Example: h(key) = key % table_size.",
+"Basic Function Units":"Computer has 3 main parts - ALU, Control Unit, Memory.",
+"Single Bus Structure":"System where CPU, Memory and I/O are connected to one single bus for data transfer.",
+"Logic Circuits":"Circuits made from gates like AND, OR, NOT which take 0 and 1 as input and give 0 or 1 as output.",
+"AND OR NOT Gates":"AND gives 1 only when both are 1. OR gives 1 when any is 1. NOT changes 0 to 1 and 1 to 0.",
+"K-Map":"Karnaugh Map is a method to simplify Boolean expressions and reduce logic gates.",
+"Binary Arithmetic":"Maths in binary numbers - 0 and 1 only, like Binary Addition, Subtraction, Multiplication.",
+"Floating Point":"Method to represent decimal numbers using Mantissa and Exponent, like 1.25 x 10^2.",
+"Instruction Code":"Instruction Code is binary form of instruction. Has 2 parts - Opcode and Operand. Example: ADD R1,R2",
+"Instruction Set":"Complete collection of all instructions that CPU can understand and execute.",
+"Instruction Cycle":"Process of Fetch, Decode, Execute, Store to complete one instruction.",
+"Addressing Modes":"Addressing Mode tells how operand address is found. Types: Immediate, Direct, Indirect, Register, Indexed.",
+"Data Path":"Path through which data travels between ALU, Registers and Memory.",
+"ALU Design":"Design of Arithmetic Logic Unit which performs ADD, SUB, AND, OR, NOT operations.",
+"Memory Hierarchy":"Speed: Register > Cache > RAM > Hard Disk. Cost opposite. Capacity opposite.",
+"RAM":"Random Access Memory - Temporary volatile memory. Data lost when power OFF.",
+"ROM":"Read Only Memory - Permanent non-volatile memory. Stores BIOS.",
+"Cache Memory":"Cache is small, very fast memory between CPU and RAM. Stores frequently used data. L1 < L2 < L3, L1 fastest.",
+"Mapping Techniques":"Cache Mapping decides how data is placed in cache - Direct, Associative, Set-Associative.",
+"Virtual Memory":"Virtual Memory uses Hard Disk as extra RAM. Pages swapped in/out. Page Fault when page not in RAM.",
+"Associative Memory":"Memory where data is searched by content, not by address. Called Content Addressable Memory (CAM).",
+"Secondary Storage":"Permanent storage like Hard Disk, SSD, Pen Drive for long time data storage.",
+"Programmed I/O":"CPU continuously checks if I/O device is ready. CPU time is wasted.",
+"Memory Mapped I/O":"I/O devices given memory addresses. CPU accesses them like memory.",
+"Interrupt Driven I/O":"Device sends Interrupt signal when ready. CPU does other work till then.",
+"DMA Data Transfer":"DMA = Direct Memory Access. Device transfers data to memory without CPU. CPU free.",
+"Synchronous Transfer":"Sender and Receiver use same clock for data transfer.",
+"Python Basics":"Python is easy, high-level language. No semicolon needed. Uses indentation. Example: print('Hello')",
+"Strings":"String is sequence of characters in quotes. Example: 'Hello'. Methods: upper(), lower(), len().",
+"Control Flow":"Control Flow decides which code runs - if, elif, else.",
+"Loop - break continue pass":"Loop repeats work. break stops loop, continue skips one time, pass does nothing.",
+"Console Input/Output":"Input: input() takes from user. Output: print() shows on screen.",
+"Lists":"List is Ordered, Changeable, Allows Duplicate. Example: [10,20,30]. Methods: append(), pop(), sort()",
+"Tuples":"Tuple is Ordered, Unchangeable, Allows Duplicate. Example: (10,20). Faster than List.",
+"Sets":"Set is Unordered, No Duplicate, No Index. Example: {1,2,3}. Used for unique values.",
+"Dictionaries":"Dictionary = Key : Value pair. Example: {'name':'Aro','age':18}. Keys must be unique.",
+"Dictionary Comprehension":"Dictionary Comprehension creates dict in one line. Example: {x:x*x for x in [1,2,3]}",
+"Lambda Functions":"Lambda is small anonymous function in one line. Example: x = lambda a: a+10",
+"Recursive Functions":"Recursive Function calls itself. Must have base case. Example: factorial.",
+"Modules":"Module is a Python file with functions. We import it. Example: import math",
+"Classes and Objects":"Class is blueprint, Object is real instance. Example: class Student: , s1 = Student()",
+"Iterators":"Iterator is object with __iter__ and __next__. Used in for loop. Example: iter([1,2,3])",
+"Generators":"Generator uses yield, not return. Gives values one by one, saves memory.",
+"Inheritance":"Inheritance = Child class gets properties of Parent class. Example: class Dog(Animal):",
+"Exception Handling":"try: risky code, except: if error happens. Prevents program crash.",
+"File Input/Output":"open('file.txt','r') to read, 'w' to write, 'a' to append. Always close file.",
+"File Opening Modes":"Modes: r = read, w = write, a = append, r+ = read+write, wb = write binary.",
+"Networks":"Network is connection of 2 or more computers to share data and resources.",
+"Topologies - Mesh Star Bus Ring":"Topology is layout of network. Mesh = all connected, Star = all to hub, Bus = one cable, Ring = circle.",
+"OSI Model":"OSI has 7 Layers: Physical, Data Link, Network, Transport, Session, Presentation, Application.",
+"Transmission Media":"Transmission Media carries data - Guided like Twisted Pair, Coaxial, Fiber and Unguided like Radio, Microwave.",
+"Digital-to-Digital Conversion":"Digital-to-Digital Conversion converts digital data to digital signal using Line Coding like NRZ, RZ, Manchester.",
+"Multiplexing":"Multiplexing = Many signals share one channel. Types: FDM, TDM, WDM.",
+"Error Detection - CRC":"CRC = Cyclic Redundancy Check. Sender adds remainder, receiver checks. Detects burst errors.",
+"Data Link Control":"Data Link Control manages framing, flow control and error control between two devices.",
+"Ethernet":"Ethernet is LAN technology. Uses CSMA/CD, Frame format, MAC address.",
+"Switching":"Switching connects sender to receiver. Types: Circuit, Packet, Message Switching.",
+"ISDN":"ISDN = Integrated Services Digital Network. Sends voice, video, data over digital telephone line.",
+"Frame Relay":"Frame Relay is packet switching for WAN. Uses Virtual Circuits, no error correction, fast.",
+"Congestion Control":"Congestion Control prevents network from overloading. Techniques: Leaky Bucket, Token Bucket.",
+"Leaky Bucket Algorithm":"Leaky Bucket Algorithm controls traffic. Bucket leaks at fixed rate, extra packets are dropped.",
+"Repeaters":"Repeater works on Physical Layer. Amplifies weak signal, extends distance.",
+"Bridges":"Bridge works on Data Link Layer. Connects two LANs, filters traffic by MAC address.",
+"Routers":"Router works on Network Layer. Connects different networks, chooses best path using IP.",
+"Gateways":"Gateway connects two different networks with different protocols.",
+"FTP":"FTP = File Transfer Protocol. Port 20,21. Used to upload/download files.",
+"HTTP":"HTTP = HyperText Transfer Protocol. Port 80. Used to transfer web pages. HTTPS = Secure, Port 443.",
+"World Wide Web":"WWW is collection of web pages linked by hyperlinks, accessed via browser using HTTP.",
+"Indian Knowledge Systems":"Indian Knowledge System is ancient knowledge from Vedas, Upanishads, Ayurveda, Yoga, Maths, Astronomy.",
+"Vedic Texts":"Vedic Texts are 4 Vedas - Rig, Sama, Yajur, Atharva. Oldest knowledge of India.",
+"Dharma Karma Moksha":"Dharma = duty, Karma = action, Moksha = freedom from cycle of birth and death.",
+"Number Systems in India":"India gave Decimal System, Zero, Place Value System to the world.",
+"Katapayadi System":"Katapayadi System is ancient Indian system to represent numbers using letters.",
+"Pingala and Binary System":"Pingala used binary system 2000 years ago in Chandas Shastra for short and long syllables.",
+"Linguistics":"Linguistics is study of language - sound, grammar, meaning.",
+"Ashtadhyayi":"Ashtadhyayi is book by Panini with 4000 rules of Sanskrit grammar.",
+"Phonetics":"Phonetics is study of sounds of speech - how sounds are produced.",
+"Sanskrit in NLP":"Sanskrit grammar is very logical, so it is used in Natural Language Processing and AI.",
+"Knowledge Framework":"Indian Knowledge Framework classifies knowledge by Pramana, Samsaya, Siddhanta.",
+"Pramana":"Pramana means valid source of knowledge - Pratyaksha, Anumana, Shabda, Upamana.",
+"Samsaya":"Samsaya means doubt. When we are not sure between two options.",
+"Siddhanta":"Siddhanta means established truth or principle accepted after proof."
+};
+function getVideoLink(t){return "https://www.youtube.com/results?search_query="+encodeURIComponent(t+" explained easy");}
+
+/* ===== CA-101 PDF BANK - TOPIC WISE - FROM YOUR PDF ===== */
+const PDF_TOPICS=[
+{id:"1.1",name:"1.1 Propositions and Logical Operations",from:1,to:70},
+{id:"1.2",name:"1.2 Conditional Statements, Equivalences and Rules of Inference",from:71,to:120},
+{id:"1.3",name:"1.3 Predicate Calculus, First-Order Logic and Quantifiers",from:121,to:170},
+{id:"1.4",name:"1.4 Proof Techniques and Mathematical Induction",from:171,to:220},
+{id:"1.5",name:"1.5 Matrices and Determinants",from:221,to:270},
+{id:"1.6",name:"1.6 Systems of Equations, Eigenvalues, Eigenvectors and Inverse",from:271,to:320},
+{id:"2.1",name:"2.1 Directed and Undirected Graphs, Basic Terminology",from:321,to:380},
+{id:"2.2",name:"2.2 Paths, Circuits, Bipartite and Eulerian Graphs",from:381,to:440},
+{id:"2.3",name:"2.3 Trees: Definition, Properties, Rooted and Binary Trees",from:441,to:505},
+{id:"2.4",name:"2.4 Spanning Trees and Minimal Spanning Trees",from:506,to:550},
+{id:"3.1",name:"3.1 Binary Operations and Groups",from:551,to:630},
+{id:"3.2",name:"3.2 Subgroups, Cosets and Lagrange's Theorem",from:631,to:700},
+{id:"3.3",name:"3.3 Normal Subgroups and Homomorphism",from:701,to:750},
+{id:"4.1",name:"4.1 Basic Properties of Lattices",from:751,to:820},
+{id:"4.2",name:"4.2 Distributive and Complemented Lattices",from:821,to:880},
+{id:"4.3",name:"4.3 Boolean Algebra",from:881,to:940},
+{id:"4.4",name:"4.4 Disjunctive and Conjunctive Normal Forms",from:941,to:1000}
+];
+// Sample built-in from PDF - Topic 1.1 Q1-Q10 (exact from PDF, answer = correct option letter in PDF key pattern)
+// Format: [QNo, Question, [A,B,C,D], correctIndex]
+const PDF_SAMPLE=[
+[1,"p ∧ q is true only when",["both are false","exactly one is true","both p and q are true","at least one of p, q is true"],2],
+[2,"'x is a prime number' for x = 4 gives truth value",["False","Not a proposition","Undefined","True"],0],
+[3,"The truth value of (2 + 2 = 5) → (3 > 1) is",["False","Cannot be determined","Undefined","True"],3],
+[4,"According to De Morgan's law, ¬(p ∨ q) ≡",["¬p ∧ ¬q","¬p ∨ ¬q","p ∧ q","¬p ∨ q"],0],
+[5,"¬(p → q) is logically equivalent to",["¬p ∧ q","p ∨ ¬q","¬p ∨ q","p ∧ ¬q"],3],
+[6,"The logical operation corresponding to set intersection is",["∨","∧","→","¬"],1],
+[7,"The compound proposition p ∧ (¬p ∨ q) ∧ ¬q is",["a tautology","a contradiction","a contingency","not a proposition"],1],
+[8,"How many rows are needed to list all truth assignments for 3 propositional variables?",["6","8","9","3"],1],
+[9,"p ↔ q is true when",["only when both are false","p and q have the same truth value","p and q have different truth values","only when both are true"],1],
+[10,"A compound proposition that is always false is called",["a theorem","a contradiction","a contingency","a tautology"],1]
+];
+let PDF_ALL=[...PDF_SAMPLE]; // after loading full txt, this becomes 1000
+function initPdfTopics(){
+  let sel=document.getElementById('pdfTopic');
+  sel.innerHTML=PDF_TOPICS.map(t=>`<option value="${t.id}">${t.name} - Q${t.from} to Q${t.to} (${t.to-t.from+1} Qs)</option>`).join('');
+  updatePdfCount();
+}
+function updatePdfCount(){
+  let el=document.getElementById('pdfCount');
+  if(el) el.innerHTML=`📕 Loaded: <b>${PDF_ALL.length} MCQs</b> in built-in sample. Load full PDF .txt to get all 1000. Total in PDF = 1000.`;
+}
+function showPdfTopic(){
+  let id=document.getElementById('pdfTopic').value;
+  let topic=PDF_TOPICS.find(t=>t.id===id);
+  let list=PDF_ALL.filter(q=>q[0]>=topic.from && q[0]<=topic.to);
+  let html=`<div class="card"><h3>📕 ${topic.name}</h3><p><b>Q${topic.from} to Q${topic.to} = ${topic.to-topic.from+1} MCQs in PDF.</b> Showing ${list.length} loaded. ${list.length < (topic.to-topic.from+1) ? '<br><span style="color:#DC2626">Load full PDF .txt below to see all.</span>' : ''}</p>`;
+  if(!list.length){ html+=`<p>No questions loaded for this topic yet. Click Load Full 1000.</p>`; }
+  list.forEach(q=>{
+    html+=`<div class="q"><b>Q${q[0]}. ${q[1]}</b><br>${q[2].map((o,i)=>`${String.fromCharCode(65+i)}) ${o}`).join('<br>')}<br><span class="mark-tag">Correct: ${String.fromCharCode(65+q[3])}) ${q[2][q[3]]}</span><br><button class="btnSmall" onclick="document.getElementById('topicInput').value='Logic';showPage('learn')">Practice in Learn →</button></div>`;
+  });
+  html+=`</div>`;
+  document.getElementById('pdfArea').innerHTML=html;
+}
+function parsePdfText(text){
+  // Parses Q1. ... (A) ... (B) ... (C) ... (D) ... pattern from your PDF txt
+  let parts=text.split(/(?=Q\d+\.)/g);
+  let out=[];
+  parts.forEach(p=>{
+    let m=p.match(/Q(\d+)\.\s*([\s\S]*?)\(A\)\s*([\s\S]*?)\(B\)\s*([\s\S]*?)\(C\)\s*([\s\S]*?)\(D\)\s*([\s\S]*?)(?=Q\d+\.|$|Topic|Unit|Answer|CA-101)/);
+    if(m){
+      let qno=parseInt(m[1]);
+      if(qno>=1 && qno<=1000){
+        out.push([qno, m[2].replace(/\s+/g,' ').trim(), [m[3].replace(/\s+/g,' ').trim(), m[4].replace(/\s+/g,' ').trim(), m[5].replace(/\s+/g,' ').trim(), m[6].replace(/\s+/g,' ').trim().substring(0,120)], 0]);
+      }
+    }
+  });
+  return out;
+}
+async function loadPdfFile(){
+  try{
+    let res=await fetch('DOC-20261204-WA0000.pdf.txt');
+    if(!res.ok) throw new Error('not found');
+    let txt=await res.text();
+    let parsed=parsePdfText(txt);
+    if(parsed.length>50){ PDF_ALL=parsed; updatePdfCount(); showPdfTopic(); alert('Full PDF loaded: '+parsed.length+' MCQs! Now select any topic.'); }
+    else alert('File found but could not parse. Use Choose File button.');
+  }catch(e){ alert('Put DOC-20261204-WA0000.pdf.txt in same folder as index.html, OR use Choose File button.'); document.getElementById('pdfFileInput').click(); }
+}
+function handlePdfFile(e){
+  let file=e.target.files[0]; if(!file) return;
+  let reader=new FileReader();
+  reader.onload=function(){
+    let parsed=parsePdfText(reader.result);
+    if(parsed.length>10){ PDF_ALL=parsed; updatePdfCount(); showPdfTopic(); alert('Loaded '+parsed.length+' MCQs from your file!'); }
+    else alert('Could not parse this file. Make sure it is the .txt version of PDF.');
+  };
+  reader.readAsText(file);
+}
+
+/* ===== LOGIN + APP LOGIC (same as your code) ===== */
+let loginMode='login';
+function switchLoginTab(m){loginMode=m;document.getElementById('tabLogin').classList.toggle('active',m==='login');document.getElementById('tabRegister').classList.toggle('active',m==='register');document.getElementById('regNameBox').style.display=m==='register'?'block':'none';document.getElementById('loginMainBtn').textContent=m==='login'?'Login to GOAL SPACE →':'Register & Start Learning →';document.getElementById('loginMsg').textContent='';}
+function fillDemo(){document.getElementById('loginEmail').value='student@test.com';document.getElementById('loginPass').value='123456';switchLoginTab('login');document.getElementById('loginMsg').textContent='Demo filled! Now click Login.';document.getElementById('loginMsg').className='login-msg success';}
+function handleLogin(){let email=document.getElementById('loginEmail').value.trim().toLowerCase();let pass=document.getElementById('loginPass').value;let msg=document.getElementById('loginMsg');if(!email||!email.includes('@')){msg.textContent='Please enter valid Email';msg.className='login-msg error';return;}if(!pass||pass.length<6){msg.textContent='Password must be 6+ characters';msg.className='login-msg error';return;}let users=JSON.parse(localStorage.getItem('gs_users')||'[]');if(loginMode==='register'){let name=document.getElementById('regName').value.trim();if(!name){msg.textContent='Please enter Full Name';msg.className='login-msg error';return;}if(users.find(u=>u.email===email)){msg.textContent='Email already registered! Please Login.';msg.className='login-msg error';switchLoginTab('login');return;}users.push({name,email,pass});localStorage.setItem('gs_users',JSON.stringify(users));msg.textContent='Registered! Now Login.';msg.className='login-msg success';switchLoginTab('login');return;}if(email==='student@test.com'&&pass==='123456'){localStorage.setItem('gs_loggedIn',JSON.stringify({name:'Demo Student',email}));showMainApp('Demo Student');return;}let u=users.find(x=>x.email===email&&x.pass===pass);if(!u){msg.textContent='Wrong Email or Password! If new, click Register.';msg.className='login-msg error';return;}localStorage.setItem('gs_loggedIn',JSON.stringify({name:u.name,email:u.email}));showMainApp(u.name);}
+function showMainApp(n){document.getElementById('loginScreen').style.display='none';document.getElementById('mainApp').style.display='block';document.getElementById('userNameTop').textContent='Hi, '+n+' 👋';document.getElementById('welcomeName').textContent=n;showPage('home');}
+function showLoginScreen(){document.getElementById('loginScreen').style.display='flex';document.getElementById('mainApp').style.display='none';}
+function doLogout(){localStorage.removeItem('gs_loggedIn');document.getElementById('loginEmail').value='';document.getElementById('loginPass').value='';showLoginScreen();}
+let currentExam={topic:'',answers:{},total:10,attempted:0,correctMap:{}};let examScores=JSON.parse(localStorage.getItem('examScores')||'[]');let exampleMarks=0,theoryMarks=0;
+function shuffleOptions(o,c){let a=o.map((opt,i)=>({text:opt,isCorrect:i===c}));for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}let nc=a.findIndex(x=>x.isCorrect);return{shuffled:a.map(x=>x.text),newCorrectIndex:nc};}
+function showPage(p){document.querySelectorAll('.page').forEach(e=>e.classList.remove('active'));document.getElementById('page-'+p).classList.add('active');document.querySelectorAll('.nav-links button').forEach(e=>e.classList.remove('active'));let b=document.getElementById('btn-'+p);if(b)b.classList.add('active');window.scrollTo(0,0);}
+function loadUnits(){let s=document.getElementById('subject').value;let u=document.getElementById('unit');u.innerHTML='<option value="">-- Select Unit --</option>';if(!s)return;Object.keys(SYLLABUS[s]).forEach(k=>u.innerHTML+=`<option>${k}</option>`);document.getElementById('topics').innerHTML='';}
+function loadTopics(){let s=document.getElementById('subject').value;let u=document.getElementById('unit').value;let d=document.getElementById('topics');d.innerHTML='';if(!s||!u)return;SYLLABUS[s][u].forEach(t=>d.innerHTML+=`<span class="topic-chip" onclick="document.getElementById('topicInput').value='${t}'">${t}</span>`);}
+function saveGoal(){let g=document.getElementById('goalInput').value;if(!g)return alert('Please write your Goal');localStorage.setItem('goal',g);document.getElementById('goalShow').innerHTML=`<div style="background:#DCFCE7;padding:10px;border-radius:10px;margin-top:10px">🎯 <b>${g}</b></div>`;}
+function startTimer(){let sec=600;let el=document.getElementById('timer');clearInterval(window._t);window._t=setInterval(()=>{let m=Math.floor(sec/60),s=sec%60;el.textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');if(sec<=0){clearInterval(window._t);alert('10 Minutes Completed! Only MCQ Part is Submitted. Example + Theory has NO TIMER.');submitMCQOnly();}sec--;},1000);}
+function startFresh(){let keep=localStorage.getItem('gs_loggedIn');let users=localStorage.getItem('gs_users');localStorage.clear();if(keep)localStorage.setItem('gs_loggedIn',keep);if(users)localStorage.setItem('gs_users',users);location.reload();}
+function saveHistory(s,u,t){let h=JSON.parse(localStorage.getItem('history')||'[]');let today=new Date().toLocaleDateString('en-IN');h.unshift({date:today,subject:s,unit:u,topic:t});localStorage.setItem('history',JSON.stringify(h.slice(0,20)));localStorage.setItem('lastTopic',t);localStorage.setItem('lastDate',today);localStorage.setItem('lastSubject',s+' '+u);renderHistory();renderYesterday();renderProgress();}
+function renderHistory(){let h=JSON.parse(localStorage.getItem('history')||'[]');let div=document.getElementById('history');if(!h.length){div.innerHTML='<p>No topic studied yet.</p>';return;}div.innerHTML=h.map(x=>`<div class="history-item"><span><b>${x.topic}</b><br><small>${x.subject} ${x.unit} - ${x.date}</small></span><button onclick="document.getElementById('reviseInput').value='${x.topic}';doRevise()" style="background:#059669;color:white;border:none;padding:7px 12px;border-radius:8px;cursor:pointer">Revise Game</button></div>`).join('');}
+function renderYesterday(){let last=localStorage.getItem('lastTopic');let date=localStorage.getItem('lastDate');let subj=localStorage.getItem('lastSubject');let today=new Date().toLocaleDateString('en-IN');let div=document.getElementById('yesterdayBox');if(last&&date!==today){div.innerHTML=`<div class="reminder"><b>⏰ Twin Reminder:</b> Yesterday you studied <b>${last}</b> (${subj}). Please revise it.<br><button class="btn btn3" onclick="document.getElementById('reviseInput').value='${last}';showPage('revise');doRevise()">Play Revision Game - ${last}</button></div>`;}else if(last&&date===today){div.innerHTML=`<div class="reminder">✅ Today you studied <b>${last}</b>. Great job!</div>`;}else{div.innerHTML=`<div class="reminder">👋 First time? Start your first topic from Learn page.</div>`;}}
+function doRevise(){let t=document.getElementById('reviseInput').value.trim()||document.getElementById('topicInput').value.trim();if(!t) return alert('Please select a topic first');let detail=DETAILS[t]||`${t} is an important topic. Remember its definition, 1 example and 1 difference.`;let words=detail.split(' ');let blankWord=words.length>5?words[5]:t;document.getElementById('revisionArea').innerHTML=`<div class="card"><h2>🎮 Revision Game - ${t}</h2><div class="q"><b>Game 1 - Fill in the Blank ✍️ [2 Marks]</b><br><br>${detail.replace(blankWord,'_____')}<br><br><input id="blankAns" placeholder="What will come in blank?"><button class="btnSmall" onclick="checkBlank('${blankWord}')">Check Answer</button><div id="blankRes"></div></div><div class="q"><b>Game 2 - True / False? 🤔 [2 Marks]</b><br><br>Statement: <b>"${detail}"</b><br><br><button class="btnSmall" style="background:#059669" onclick="document.getElementById('tfRes').innerHTML='<span class=mark-tag>✅ Correct! You got 2 Marks!</span>'">✅ TRUE</button> <button class="btnSmall" style="background:#DC2626" onclick="document.getElementById('tfRes').innerHTML='<span class=mark-tag style=background:#FEE2E2;color:#991B1B>❌ Wrong! This definition is correct.</span>'">❌ FALSE</button><div id="tfRes"></div></div><div class="q"><b>Game 3 - One Line Challenge [2 Marks]</b><br>Write 1 line:<br><textarea id="oneLineAns" placeholder="Ex: Stack is LIFO..."></textarea><button class="btnSmall" onclick="checkOneLine()">Check My One Line</button><div id="oneLineRes"></div></div></div>`;}
+function checkBlank(cw){let ans=document.getElementById('blankAns').value.trim().toLowerCase();let res=document.getElementById('blankRes');if(!ans){res.innerHTML=`<span class="mark-tag" style="background:#FEE2E2;color:#991B1B">Please write something!</span>`;return;}if(ans===cw.toLowerCase()||cw.toLowerCase().includes(ans)||ans.includes(cw.toLowerCase())){res.innerHTML=`<span class="mark-tag">✅ Perfect! Answer - ${cw}. You got 2 Marks!</span>`;}else{res.innerHTML=`<span class="mark-tag" style="background:#FEF3C7;color:#92400E">🤔 Slightly wrong. Correct - <b>${cw}</b>. You got 1 Mark.</span>`;}}
+function checkOneLine(){let ans=document.getElementById('oneLineAns').value.trim();let res=document.getElementById('oneLineRes');if(ans.length<15){res.innerHTML=`<span class="mark-tag" style="background:#FEE2E2;color:#991B1B">❌ Too short!</span>`;return;}let m=ans.length>60?2:1;res.innerHTML=`<span class="mark-tag">✅ Great! You got ${m} / 2 Marks!</span>`;}
+function selectAnswer(qi,ch,co,el){if(currentExam.answers[qi]!==undefined)return;currentExam.answers[qi]=ch;currentExam.attempted++;let p=el.closest('.q');let ls=p.querySelectorAll('label');ls.forEach((l,idx)=>{if(idx===co)l.classList.add('correct');else if(idx===ch)l.classList.add('wrong');});document.getElementById('attemptedCount').innerText=`Attempted: ${currentExam.attempted}/10 | MCQ Marks: ${calculateMarks()}/10`;let pts=parseInt(localStorage.getItem('points')||0);if(ch===co){pts+=1;localStorage.setItem('points',pts);document.getElementById('streakTop').innerText=`🔥 ${localStorage.getItem('streak')||0} | ⭐ ${pts}`;}}
+function calculateMarks(){let m=0;for(let k in currentExam.answers){if(currentExam.answers[k]===currentExam.correctMap[k])m++;}return m;}
+function checkExample(idx,mx){let ta=document.getElementById('exAns'+idx);let ans=ta.value.trim();let res=document.getElementById('exRes'+idx);if(ans.length<20){res.innerHTML=`<span class="mark-tag" style="background:#FEE2E2;color:#991B1B">❌ Too short! 0 / ${mx}</span>`;return;}if(ta.disabled)return;let mk=ans.length>80?mx:1;ta.disabled=true;exampleMarks+=mk;res.innerHTML=`<span class="mark-tag">✅ ${mk} / ${mx} | Total Example: ${exampleMarks} / 6</span>`;updateTotalMarks();}
+function checkTheory(idx,mx){let ta=document.getElementById('thAns'+idx);let ans=ta.value.trim();let res=document.getElementById('thRes'+idx);if(ans.length<30){res.innerHTML=`<span class="mark-tag" style="background:#FEE2E2;color:#991B1B">❌ Too short! 0 / ${mx}</span>`;return;}if(ta.disabled)return;let mk=ans.length>120?mx:2;ta.disabled=true;theoryMarks+=mk;res.innerHTML=`<span class="mark-tag">✅ ${mk} / ${mx} | Total Theory: ${theoryMarks} / 6</span>`;updateTotalMarks();}
+function updateTotalMarks(){let el=document.getElementById('totalMarksLive');if(el)el.innerText=`Live Total: MCQ ${calculateMarks()}/10 + Example ${exampleMarks}/6 + Theory ${theoryMarks}/6 = Total ${calculateMarks()+exampleMarks+theoryMarks} / 22`;}
+function submitMCQOnly(){clearInterval(window._t);let mm=calculateMarks();document.getElementById('resultArea').innerHTML=`<div class="result-box"><h2>✅ Part 1 Done - MCQ Result</h2><div class="score-big">${mm} / 10</div><p>MCQ Timer Stopped. Now Example + Theory - NO TIMER.</p></div>`;let b=document.getElementById('mcqSubmitBtn');if(b){b.innerText="✅ MCQ Submitted";b.disabled=true;}}
+function submitExam(){clearInterval(window._t);let mm=calculateMarks();let total=mm+exampleMarks+theoryMarks;let per=Math.round((mm/10)*100);let grade=per>=90?'A+ - Excellent!':per>=70?'A - Very Good!':per>=50?'B - Good':per>=40?'C - Pass':'Fail - Revise Again';let pass=mm>=4?'✅ PASS':'❌ FAIL';let fb=per>=80?'Twin says: Amazing! You mastered this topic.':per>=50?'Twin says: Good! 1 more revision and full marks.':'Twin says: No problem! Revise tomorrow.';examScores.unshift({topic:currentExam.topic,marks:mm,date:new Date().toLocaleDateString('en-IN')});localStorage.setItem('examScores',JSON.stringify(examScores.slice(0,10)));document.getElementById('resultArea').innerHTML=`<div class="result-box"><h2>🎉 Final Result - ${currentExam.topic}</h2><div class="score-big">${mm} / 10 <span style="font-size:18px">(MCQ)</span></div><p><b>${per}% - ${grade}</b><br>${pass}</p><p>📝 Example: ${exampleMarks} / 6<br>📖 Theory: ${theoryMarks} / 6<br><b>⭐ Grand Total: ${total} / 22</b></p><p style="background:white;padding:10px;border-radius:10px">🤖 <b>AI Twin:</b> ${fb}</p><button class="btn btn3" onclick="showPage('revise');document.getElementById('reviseInput').value='${currentExam.topic}';doRevise()">Play Revision Game 🔁</button></div>`;document.getElementById('resultArea').scrollIntoView({behavior:'smooth'});renderProgress();}
+function make10MCQ(t,s,u,detail){
+  // If CA-101 and PDF loaded, use PDF questions for this topic
+  if(s==="CA-101" && PDF_ALL.length>20){
+    let pool=PDF_ALL.filter(q=>{let top=PDF_TOPICS.find(x=>x.name.toLowerCase().includes(t.toLowerCase().split(' ')[0])); return top ? (q[0]>=top.from && q[0]<=top.to) : true;});
+    if(pool.length>=10){ let copy=[...pool]; for(let i=copy.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[copy[i],copy[j]]=[copy[j],copy[i]];} return copy.slice(0,10).map(q=>[q[1], q[2][0],q[2][1],q[2][2],q[2][3], q[3]]); }
+  }
+  let d=detail||`${t} is an important topic. Remember definition, example and difference.`;
+  return [[`Define ${t}. (2 Marks)`,d,`${t} has no definition`,`${t} is not in syllabus`,`${t} is only a name`,0],[`Which is CORRECT definition of ${t}?`,d,`Opposite`,`Unrelated`,`Wrong`,0],[`Which statement about ${t} is TRUE?`,d.split('.')[0],`It has no use`,`It is never asked`,`It is wrong`,0],[`Which statement about ${t} is FALSE?`,`It has no definition`,d.split('.')[0],`It has example`,`It is in syllabus`,0],[`Which example is CORRECT for ${t}?`,`Example: ${d.slice(0,70)}`,`Unrelated`,`No example`,`Wrong`,0],[`Main use of ${t}?`,`To solve problems and get marks`,`To waste time`,`No use`,`To forget`,0],[`Difference related to ${t}?`,`Definition is different from similar topic`,`Both same`,`No difference`,`Both wrong`,0],[`Numerical related to ${t}?`,`Answer from definition`, `Wrong 1`,`Wrong 2`,`Wrong 3`,0],[`Which diagram is related to ${t}?`,`Diagram from definition`,`Unrelated`,`No diagram`,`Wrong`,0],[`If exam asks ${t} - 5 Marks, BEST answer?`,`Definition + Diagram + Example + 2 Points`,`Only name`,`Only diagram`,`Leave blank`,0]];
+}
+function generate(){let s=document.getElementById('subject').value;let u=document.getElementById('unit').value;let t=document.getElementById('topicInput').value.trim();if(!s||!u||!t)return alert('Please select Subject + Unit + Topic');let detail=DETAILS[t]||`${t} is an important topic from ${s} ${u}. Remember definition, example, difference and code.`;let exList=[`Explain ${t} in your own words in 2 lines. (2 Marks)`,`Give 1 real-life example of ${t} with diagram. (2 Marks)`,`What is difference between ${t} and a similar topic? (2 Marks)`];let codeList=[`Write 5 lines of code / steps for ${t}. (3 Marks)`,`In exam 5 Marks: What is ${t}? Write Definition + Diagram + Example + 2 Points. (5 Marks)`];saveHistory(s,u,t);exampleMarks=0;theoryMarks=0;currentExam={topic:t,answers:{},correctMap:{},total:10,attempted:0};let tenMCQ=make10MCQ(t,s,u,detail);let mcqHtml=tenMCQ.map((q,i)=>{let opts=[q[1],q[2],q[3],q[4]];let r=shuffleOptions(opts,q[5]);currentExam.correctMap[i]=r.newCorrectIndex;return `<div class="q"><b>Q${i+1}. ${q[0]} <span style="color:#DC2626">[1 Mark]</span></b><div class="mcq">${r.shuffled.map((opt,j)=>`<label onclick="selectAnswer(${i},${j},${r.newCorrectIndex},this)"><input type="radio" name="q${i}"> ${String.fromCharCode(65+j)}) ${opt}</label>`).join('')}</div></div>`;}).join('');let exHtml=exList.map((e,idx)=>`<div class="q"><b>Example Q${idx+1} [2 Marks] - NO TIMER</b><br>${e}<br><textarea id="exAns${idx}" placeholder="Write answer in 2 lines..."></textarea><button class="btnSmall" onclick="checkExample(${idx},2)">Check ✅</button><div id="exRes${idx}"></div></div>`).join('');let thHtml=codeList.map((e,idx)=>`<div class="q"><b>Theory Q${idx+1} [3 Marks] - NO TIMER</b><br>${e}<br><textarea id="thAns${idx}" placeholder="Write theory - Definition + Diagram + Example + 2 Points"></textarea><button class="btnSmall" onclick="checkTheory(${idx},3)">Check ✅</button><div id="thRes${idx}"></div></div>`).join('');document.getElementById('output').innerHTML=`<div class="card"><div class="exam-header"><span>📝 <b>EXAM - ${t}</b></span><span id="attemptedCount">Attempted: 0/10 | MCQ Marks: 0/10</span></div><div id="totalMarksLive" style="background:#FEF3C7;padding:10px;border-radius:10px;font-weight:800;text-align:center;margin:10px 0">Live Total: MCQ 0/10 + Example 0/6 + Theory 0/6 = Total 0 / 22</div><span class="badge">${s}</span><span class="badge">${u}</span><div class="def-box"><b>📖 Understand First:</b> ${detail}</div><div class="video-box"><b>🎥 First Watch Video - 2 Min</b><br><a href="${getVideoLink(t)}" target="_blank"><button class="btn btnVideo">▶ Watch ${t} Video</button></a></div><h3>Part A - 10 MCQ - 10 Marks - ⏱️ 10 Min</h3>${mcqHtml}<button id="mcqSubmitBtn" class="btn btn3" onclick="submitMCQOnly()">Submit MCQ Only ✅</button><div id="resultArea"></div><h3>Part B - 3 Example - 6 Marks - NO TIMER</h3>${exHtml}<h3>Part C - 2 Theory - 6 Marks - NO TIMER</h3>${thHtml}<button class="btn" onclick="submitExam()">Submit Full Final Result ✅</button></div>`;startTimer();}
+let streak=parseInt(localStorage.getItem('streak')||'0');let points=parseInt(localStorage.getItem('points')||'0');
+function renderStreak(){document.getElementById('streakTop').innerText=`🔥 ${streak} | ⭐ ${points}`;document.getElementById('streakBig').innerText=`🔥 ${streak}`;}
+function renderProgress(){let h=JSON.parse(localStorage.getItem('history')||'[]');let scores=JSON.parse(localStorage.getItem('examScores')||'[]');let avg=scores.length?(scores.reduce((a,b)=>a+b.marks,0)/scores.length).toFixed(1):0;document.getElementById('progressBox').innerHTML=`<p><b>Total Topics:</b> ${h.length}</p><p><b>Total Exams:</b> ${scores.length}</p><p><b>Average MCQ:</b> ${avg} / 10</p><p><b>Streak:</b> ${streak} days</p><p><b>Points:</b> ${points}</p><p><b>Last Topic:</b> ${localStorage.getItem('lastTopic')||'None yet'}</p><p><b>PDF Bank:</b> ${PDF_ALL.length} / 1000 loaded</p>`;document.getElementById('leaderboard').innerHTML=`<h3>🏆 Recent Scores</h3>`+(scores.length?scores.map(s=>`<div class="history-item"><span><b>${s.topic}</b> - ${s.date}</span><b>${s.marks}/10</b></div>`).join(''):'<p>No exam given yet.</p>');}
+function completeDay(){let today=new Date().toLocaleDateString('en-IN');let lc=localStorage.getItem('lastCompleteDate');if(lc===today){alert('Today already complete!');return;}streak++;points+=10;localStorage.setItem('streak',streak);localStorage.setItem('points',points);localStorage.setItem('lastCompleteDate',today);renderStreak();renderProgress();document.getElementById('completeMsg').innerHTML=`<div style="background:#DCFCE7;padding:10px;border-radius:10px;margin-top:10px">🎉 Today complete! Streak ${streak} days!</div>`;let b=document.getElementById('completeBtn');if(b){b.disabled=true;b.innerText='✅ Today Completed';b.style.opacity='0.6';}}
+initPdfTopics();showPdfTopic();renderStreak();renderHistory();renderYesterday();renderProgress();
+let savedUser=JSON.parse(localStorage.getItem('gs_loggedIn')||'null');if(savedUser&&savedUser.name){showMainApp(savedUser.name);}else{showLoginScreen();}
+let todayCheck=new Date().toLocaleDateString('en-IN');if(localStorage.getItem('lastCompleteDate')===todayCheck){let b=document.getElementById('completeBtn');if(b){b.disabled=true;b.innerText='✅ Today Completed - Come Tomorrow';b.style.opacity='0.6';}}
+if(localStorage.getItem('goal'))document.getElementById('goalShow').innerHTML=`<div style="background:#DCFCE7;padding:10px;border-radius:10px;margin-top:10px">🎯 <b>${localStorage.getItem('goal')}</b></div>`;
+</script>
+</body>
+</html>
